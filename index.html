@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-style="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoDesign Studio — Choisissez votre identité visuelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   GLOBAL RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { min-height: 100vh; overflow-x: hidden; transition: background 0.5s, color 0.5s; }
+
+/* ============================================================
+   CSS VARIABLES PER STYLE
+   ============================================================ */
+
+/* STYLE 1 — LUXURY / NOIR & OR */
+[data-style="1"] {
+  --primary: #1a1a1a;
+  --secondary: #C9A84C;
+  --accent: #F5D78E;
+  --bg: #0d0d0d;
+  --bg2: #1a1a1a;
+  --bg3: #242424;
+  --surface: #1f1f1f;
+  --text: #f0ebe0;
+  --text2: #a89070;
+  --text3: #6b5a40;
+  --border: #3a3020;
+  --shadow: rgba(201,168,76,0.15);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-ui: 'Inter', sans-serif;
+  --radius: 2px;
+  --radius-lg: 4px;
+  --card-bg: #181818;
+  --btn-radius: 0px;
+  --nav-bg: rgba(10,10,10,0.97);
+  --hero-overlay: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(20,15,5,0.7) 100%);
+  --gradient: linear-gradient(135deg, #C9A84C 0%, #F5D78E 50%, #C9A84C 100%);
+  --style-name: "LUXE";
+  --style-subtitle: "Prestige & Raffinement";
+}
+
+/* STYLE 2 — MODERN / BLANC & BLEU */
+[data-style="2"] {
+  --primary: #0A3D8F;
+  --secondary: #1E6DE5;
+  --accent: #4A9EFF;
+  --bg: #F8FAFE;
+  --bg2: #EEF3FC;
+  --bg3: #E3ECFA;
+  --surface: #FFFFFF;
+  --text: #0D1B2A;
+  --text2: #4A6080;
+  --text3: #8099B5;
+  --border: #D0DDF0;
+  --shadow: rgba(10,61,143,0.12);
+  --font-display: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --card-bg: #FFFFFF;
+  --btn-radius: 8px;
+  --nav-bg: rgba(248,250,254,0.95);
+  --hero-overlay: linear-gradient(135deg, rgba(10,61,143,0.8) 0%, rgba(30,109,229,0.6) 100%);
+  --gradient: linear-gradient(135deg, #0A3D8F 0%, #1E6DE5 50%, #4A9EFF 100%);
+  --style-name: "MODERNE";
+  --style-subtitle: "Clarté & Professionnalisme";
+}
+
+/* STYLE 3 — SPORT / GRIS & ROUGE */
+[data-style="3"] {
+  --primary: #1C1C1E;
+  --secondary: #E31B23;
+  --accent: #FF4D55;
+  --bg: #111113;
+  --bg2: #1C1C1E;
+  --bg3: #252528;
+  --surface: #1C1C1E;
+  --text: #F2F2F7;
+  --text2: #8E8E93;
+  --text3: #636366;
+  --border: #2C2C2E;
+  --shadow: rgba(227,27,35,0.2);
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-ui: 'Barlow', sans-serif;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --card-bg: #1C1C1E;
+  --btn-radius: 2px;
+  --nav-bg: rgba(17,17,19,0.98);
+  --hero-overlay: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(227,27,35,0.3) 100%);
+  --gradient: linear-gradient(135deg, #E31B23 0%, #FF4D55 100%);
+  --style-name: "SPORT";
+  --style-subtitle: "Dynamisme & Performance";
+}
+
+/* Dark mode overrides for style 2 */
+[data-style="2"][data-theme="dark"] {
+  --bg: #0A0F1A;
+  --bg2: #0F1825;
+  --bg3: #141E30;
+  --surface: #0F1825;
+  --text: #E8F0FE;
+  --text2: #7090B8;
+  --text3: #4A6080;
+  --border: #1E3050;
+  --card-bg: #0F1825;
+  --nav-bg: rgba(10,15,26,0.97);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ============================================================
+   STYLE TRANSITION OVERLAY
+   ============================================================ */
+#style-transition {
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none; opacity: 0;
+  background: var(--gradient);
+  transition: opacity 0.3s;
+}
+#style-transition.active { opacity: 1; pointer-events: all; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s;
+}
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 68px; gap: 16px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-style="1"] .nav-logo { letter-spacing: 0.15em; font-weight: 400; }
+[data-style="3"] .nav-logo { letter-spacing: 0.1em; font-size: 1.4rem; }
+
+.nav-styles {
+  display: flex; gap: 4px; align-items: center;
+  background: var(--bg2); border-radius: var(--radius-lg);
+  padding: 4px; border: 1px solid var(--border);
+}
+.style-btn {
+  padding: 8px 18px; border: none; cursor: pointer;
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: calc(var(--radius-lg) - 2px);
+  background: transparent; color: var(--text2);
+  transition: all 0.25s; white-space: nowrap;
+}
+.style-btn:hover { color: var(--text); background: var(--bg3); }
+.style-btn.active {
+  background: var(--gradient); color: white;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+[data-style="1"] .style-btn.active { color: #0d0d0d; }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-icon-btn {
+  width: 38px; height: 38px; border: 1px solid var(--border);
+  background: var(--bg2); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text2); transition: all 0.2s;
+  font-size: 1rem;
+}
+.nav-icon-btn:hover { border-color: var(--secondary); color: var(--secondary); }
+
+/* Mobile nav */
+.nav-hamburger { display: none; }
+@media (max-width: 700px) {
+  .nav-inner { padding: 0 16px; }
+  .nav-styles { display: none; }
+  .nav-hamburger {
+    display: flex; flex-direction: column; gap: 5px;
+    width: 38px; height: 38px; border: 1px solid var(--border);
+    background: var(--bg2); border-radius: var(--radius);
+    align-items: center; justify-content: center; cursor: pointer;
+  }
+  .nav-hamburger span {
+    width: 18px; height: 2px; background: var(--text2);
+    transition: all 0.3s; border-radius: 2px;
+  }
+  .mobile-menu {
+    position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--nav-bg); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    transform: translateY(-120%); opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    z-index: 999;
+  }
+  .mobile-menu.open { transform: translateY(0); opacity: 1; }
+  .mobile-style-btn {
+    padding: 14px 20px; border: 1px solid var(--border);
+    background: var(--bg2); border-radius: var(--radius);
+    color: var(--text); font-family: var(--font-ui);
+    font-size: 0.9rem; font-weight: 600; text-align: left;
+    cursor: pointer; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .mobile-style-btn.active {
+    background: var(--gradient); color: white;
+    border-color: transparent;
+  }
+  [data-style="1"] .mobile-style-btn.active { color: #0d0d0d; }
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+main { padding-top: 68px; }
+.section { padding: 80px 24px; max-width: 1400px; margin: 0 auto; }
+.section-sm { padding: 48px 24px; max-width: 1400px; margin: 0 auto; }
+
+/* ============================================================
+   HERO — SHOWCASE HEADER
+   ============================================================ */
+#showcase-hero {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 24px 40px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+#showcase-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gradient);
+  opacity: 0.04;
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--secondary); background: transparent;
+  border: 1px solid var(--secondary); padding: 6px 16px;
+  border-radius: var(--radius); margin-bottom: 24px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700; line-height: 1.1;
+  color: var(--text); margin-bottom: 16px;
+}
+[data-style="1"] .hero-title { font-weight: 400; letter-spacing: 0.02em; }
+[data-style="3"] .hero-title { text-transform: uppercase; letter-spacing: 0.04em; }
+
+.hero-sub {
+  font-size: 1.1rem; color: var(--text2);
+  max-width: 600px; margin: 0 auto 32px;
+  line-height: 1.7;
+}
+.hero-style-label {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: 24px;
+}
+.current-style-badge {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+[data-style="1"] .current-style-badge { font-weight: 400; font-size: 2.2rem; }
+
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
+.section-label {
+  font-family: var(--font-ui); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--secondary); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700; color: var(--text);
+  margin-bottom: 12px; line-height: 1.2;
+}
+[data-style="1"] .section-title { font-weight: 400; }
+[data-style="3"] .section-title { text-transform: uppercase; letter-spacing: 0.03em; }
+.section-desc { color: var(--text2); line-height: 1.7; max-width: 600px; }
+
+/* ============================================================
+   COLOR PALETTE SECTION
+   ============================================================ */
+.palette-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  margin-top: 32px;
+}
+.color-card {
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.color-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+.color-swatch { height: 120px; position: relative; }
+.color-check {
+  position: absolute; bottom: 12px; right: 12px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; color: rgba(255,255,255,0.8);
+}
+.color-info {
+  padding: 14px 16px; background: var(--surface);
+}
+.color-name {
+  font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2);
+  margin-bottom: 4px;
+}
+.color-hex {
+  font-family: 'Courier New', monospace; font-size: 0.95rem;
+  color: var(--text); font-weight: 500;
+}
+.color-role { font-size: 0.78rem; color: var(--text3); margin-top: 4px; }
+
+/* ============================================================
+   TYPOGRAPHY SECTION
+   ============================================================ */
+.typo-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top: 32px; }
+.typo-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px;
+  transition: transform 0.2s;
+}
+.typo-card:hover { transform: translateY(-2px); }
+.typo-label {
+  font-family: var(--font-ui); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--text3);
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.typo-h1 { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 8px; }
+.typo-h2 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.typo-h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.typo-body { font-family: var(--font-body); font-size: 1rem; color: var(--text2); line-height: 1.7; margin-bottom: 8px; }
+.typo-small { font-family: var(--font-ui); font-size: 0.82rem; color: var(--text3); letter-spacing: 0.05em; }
+[data-style="1"] .typo-h1 { font-weight: 400; }
+[data-style="1"] .typo-h2 { font-weight: 300; }
+[data-style="3"] .typo-h1, [data-style="3"] .typo-h2, [data-style="3"] .typo-h3 { text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-showcase-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: none;
+  border-radius: var(--btn-radius); background: var(--gradient);
+  color: white; transition: all 0.25s; text-decoration: none;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+[data-style="1"] .btn-primary { color: #0d0d0d; font-weight: 500; letter-spacing: 0.15em; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); filter: brightness(1.1); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  border: 1px solid var(--secondary); border-radius: var(--btn-radius);
+  background: transparent; color: var(--secondary); transition: all 0.25s; text-decoration: none;
+}
+.btn-secondary:hover { background: var(--secondary); color: var(--bg); }
+[data-style="1"] .btn-secondary:hover { color: #0d0d0d; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--btn-radius);
+  background: transparent; color: var(--text2); transition: all 0.25s;
+}
+.btn-ghost:hover { border-color: var(--text2); color: var(--text); background: var(--bg2); }
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.badge {
+  padding: 5px 14px; border-radius: 100px; font-family: var(--font-ui);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.badge-primary { background: var(--gradient); color: white; }
+[data-style="1"] .badge-primary { color: #0d0d0d; }
+.badge-outline { border: 1px solid var(--secondary); color: var(--secondary); background: transparent; }
+.badge-muted { background: var(--bg2); color: var(--text2); border: 1px solid var(--border); }
+.badge-success { background: rgba(52,199,89,0.15); color: #34C759; border: 1px solid rgba(52,199,89,0.3); }
+.badge-danger { background: rgba(255,59,48,0.15); color: #FF3B30; border: 1px solid rgba(255,59,48,0.3); }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.cards-showcase-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  margin-top: 28px;
+}
+.showcase-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.showcase-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px var(--shadow); border-color: var(--secondary); }
+.card-img { height: 160px; position: relative; overflow: hidden; }
+.card-img-inner { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.showcase-card:hover .card-img-inner { transform: scale(1.05); }
+.card-body { padding: 20px; }
+.card-tag {
+  display: inline-block; margin-bottom: 10px;
+  font-family: var(--font-ui); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary);
+}
+.card-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+[data-style="1"] .card-title { font-weight: 400; }
+[data-style="3"] .card-title { text-transform: uppercase; letter-spacing: 0.03em; }
+.card-text { font-size: 0.88rem; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 14px; }
+.card-price { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--secondary); }
+[data-style="1"] .card-price { font-weight: 400; }
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.form-showcase { max-width: 480px; margin-top: 28px; }
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block; font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%; padding: 13px 16px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--text);
+  font-family: var(--font-body); font-size: 1rem;
+  transition: all 0.2s; outline: none;
+}
+.form-input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px var(--shadow); }
+.form-input::placeholder { color: var(--text3); }
+.form-select {
+  width: 100%; padding: 13px 16px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--text);
+  font-family: var(--font-body); font-size: 1rem;
+  transition: all 0.2s; outline: none; cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+
+/* ============================================================
+   NAV EXAMPLE
+   ============================================================ */
+.nav-example {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; margin-top: 28px;
+}
+.nav-example-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; gap: 16px; flex-wrap: wrap;
+}
+.nav-ex-logo { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--secondary); }
+[data-style="1"] .nav-ex-logo { font-weight: 400; letter-spacing: 0.1em; }
+.nav-ex-links { display: flex; gap: 24px; list-style: none; }
+.nav-ex-links li a { font-family: var(--font-ui); font-size: 0.82rem; font-weight: 500; color: var(--text2); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-ex-links li a:hover { color: var(--secondary); }
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+.icons-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.icon-item {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); min-width: 80px; transition: all 0.2s;
+}
+.icon-item:hover { border-color: var(--secondary); transform: translateY(-2px); }
+.icon-item span { font-size: 1.5rem; }
+.icon-label { font-family: var(--font-ui); font-size: 0.65rem; color: var(--text3); text-align: center; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ============================================================
+   COMPARISON PANEL
+   ============================================================ */
+#comparison { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.comparison-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 40px;
+}
+@media (max-width: 900px) { .comparison-grid { grid-template-columns: 1fr; } }
+.comparison-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.comparison-card.active-style {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 2px var(--secondary), 0 12px 40px var(--shadow);
+}
+.comparison-card.active-style::before {
+  content: 'SÉLECTIONNÉ'; position: absolute; top: 16px; right: -24px;
+  background: var(--gradient); color: white; font-family: var(--font-ui);
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em;
+  padding: 4px 32px; transform: rotate(45deg) translateX(8px);
+}
+[data-style="1"] .comparison-card.active-style::before { color: #0d0d0d; }
+.comp-style-num {
+  font-family: var(--font-display); font-size: 3rem; font-weight: 900;
+  opacity: 0.06; position: absolute; top: 12px; left: 16px; line-height: 1;
+}
+.comp-palette { display: flex; gap: 6px; margin-bottom: 16px; }
+.comp-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bg); }
+.comp-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+[data-style="1"] .comp-name { font-weight: 400; }
+.comp-subtitle { font-size: 0.85rem; color: var(--text2); margin-bottom: 20px; }
+.comp-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.comp-section-title { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+.comp-pros { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.comp-pros li { font-size: 0.85rem; color: var(--text2); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+.comp-pros li::before { content: '✓'; color: var(--secondary); font-weight: 700; flex-shrink: 0; }
+.comp-usage {
+  margin-top: 16px; padding: 12px 14px;
+  background: var(--bg2); border-radius: var(--radius); border: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--text2); line-height: 1.5;
+}
+.comp-select-btn {
+  width: 100%; margin-top: 20px; padding: 12px;
+  border: 1px solid var(--border); background: transparent;
+  border-radius: var(--radius); font-family: var(--font-ui);
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text2); cursor: pointer; transition: all 0.2s;
+}
+.comp-select-btn:hover, .comparison-card.active-style .comp-select-btn {
+  background: var(--gradient); color: white; border-color: transparent;
+}
+[data-style="1"] .comparison-card.active-style .comp-select-btn { color: #0d0d0d; }
+[data-style="1"] .comp-select-btn:hover { color: #0d0d0d; }
+
+/* ============================================================
+   DEMO BUTTON
+   ============================================================ */
+#demo-toggle-section {
+  text-align: center; padding: 60px 24px; background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.demo-toggle-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 18px 40px; font-family: var(--font-ui); font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border: none;
+  border-radius: var(--btn-radius); background: var(--gradient);
+  color: white; transition: all 0.3s; box-shadow: 0 8px 32px var(--shadow);
+  font-size: 1rem;
+}
+[data-style="1"] .demo-toggle-btn { color: #0d0d0d; }
+.demo-toggle-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 48px var(--shadow); }
+.demo-toggle-btn .arrow { transition: transform 0.3s; }
+.demo-toggle-btn.open .arrow { transform: rotate(180deg); }
+
+/* ============================================================
+   LIVE DEMO — FULL WEBSITE
+   ============================================================ */
+#live-demo {
+  display: none; background: var(--bg);
+  border-top: 3px solid var(--secondary);
+}
+#live-demo.visible { display: block; }
+
+/* Demo Hero */
+.demo-hero {
+  position: relative; min-height: 90vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.demo-hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transition: background 0.5s;
+}
+.demo-hero-overlay { position: absolute; inset: 0; background: var(--hero-overlay); }
+.demo-hero-content {
+  position: relative; z-index: 2; max-width: 1400px;
+  margin: 0 auto; padding: 80px 48px; width: 100%;
+}
+.demo-hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary);
+  background: rgba(0,0,0,0.3); border: 1px solid var(--secondary);
+  padding: 6px 16px; border-radius: var(--radius); margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+}
+.demo-hero-title {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700; color: white; line-height: 1.05; margin-bottom: 20px;
+}
+[data-style="1"] .demo-hero-title { font-weight: 300; letter-spacing: 0.02em; }
+[data-style="3"] .demo-hero-title { text-transform: uppercase; letter-spacing: 0.04em; }
+.demo-hero-sub { font-size: 1.2rem; color: rgba(255,255,255,0.8); max-width: 520px; line-height: 1.7; margin-bottom: 36px; }
+.demo-hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.demo-hero-stats {
+  display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap;
+}
+.demo-stat { }
+.demo-stat-num {
+  font-family: var(--font-display); font-size: 2.4rem; font-weight: 700;
+  color: var(--secondary); line-height: 1;
+}
+[data-style="1"] .demo-stat-num { font-weight: 400; }
+.demo-stat-label { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+/* Demo Nav (inside demo) */
+.demo-nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  background: rgba(0,0,0,0.2); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.demo-nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 70px; gap: 24px;
+}
+.demo-nav-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: white; }
+[data-style="1"] .demo-nav-logo { font-weight: 300; letter-spacing: 0.12em; }
+[data-style="3"] .demo-nav-logo { text-transform: uppercase; letter-spacing: 0.08em; }
+.demo-nav-links { display: flex; gap: 28px; list-style: none; }
+.demo-nav-links li a { font-family: var(--font-ui); font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.7); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.demo-nav-links li a:hover { color: var(--secondary); }
+
+/* Demo sections */
+.demo-section {
+  padding: 90px 48px; max-width: 1400px; margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .demo-section { padding: 60px 20px; }
+  .demo-hero-content { padding: 80px 24px 60px; }
+  .demo-nav-inner { padding: 0 20px; }
+  .demo-nav-links { display: none; }
+  .demo-hero-stats { gap: 24px; }
+}
+
+/* Vehicles grid */
+.vehicles-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-top: 48px;
+}
+.vehicle-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+}
+.vehicle-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px var(--shadow); border-color: var(--secondary); }
+.vehicle-img { height: 200px; overflow: hidden; position: relative; background: var(--bg2); }
+.vehicle-img svg { width: 100%; height: 100%; }
+.vehicle-img-label {
+  position: absolute; bottom: 12px; left: 12px;
+  background: var(--gradient); color: white; padding: 4px 12px;
+  border-radius: var(--radius); font-family: var(--font-ui);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+[data-style="1"] .vehicle-img-label { color: #0d0d0d; }
+.vehicle-body { padding: 20px; }
+.vehicle-brand {
+  font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary);
+  margin-bottom: 6px;
+}
+.vehicle-model {
+  font-family: var(--font-display); font-size: 1.25rem; font-weight: 600;
+  color: var(--text); margin-bottom: 10px;
+}
+[data-style="1"] .vehicle-model { font-weight: 400; font-size: 1.35rem; }
+[data-style="3"] .vehicle-model { text-transform: uppercase; letter-spacing: 0.03em; }
+.vehicle-specs {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.vehicle-spec {
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--font-ui); font-size: 0.78rem; color: var(--text3);
+}
+.vehicle-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border); padding-top: 16px; margin-top: 4px;
+}
+.vehicle-price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--secondary); }
+[data-style="1"] .vehicle-price { font-weight: 400; font-size: 1.5rem; }
+.vehicle-avail { display: flex; align-items: center; gap: 6px; font-family: var(--font-ui); font-size: 0.75rem; color: #34C759; font-weight: 500; }
+.vehicle-avail::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #34C759; display: block; }
+
+/* Services */
+.services-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-top: 48px;
+}
+.service-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 32px 24px;
+  transition: all 0.3s; text-align: center;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); border-color: var(--secondary); }
+.service-icon {
+  width: 64px; height: 64px; border-radius: var(--radius-lg);
+  background: var(--gradient); display: flex; align-items: center;
+  justify-content: center; font-size: 1.6rem; margin: 0 auto 20px;
+}
+.service-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+[data-style="1"] .service-title { font-weight: 400; }
+[data-style="3"] .service-title { text-transform: uppercase; }
+.service-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+
+/* About */
+.about-grid { display: grid; gap: 48px; grid-template-columns: 1fr 1fr; align-items: center; }
+@media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+.about-text p { color: var(--text2); line-height: 1.8; margin-bottom: 16px; }
+.about-img {
+  aspect-ratio: 4/3; background: var(--bg2); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); display: flex; align-items: center;
+  justify-content: center; font-size: 4rem; position: relative; overflow: hidden;
+}
+.about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 32px; }
+.about-stat { text-align: center; }
+.about-stat-n { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--secondary); }
+[data-style="1"] .about-stat-n { font-weight: 400; }
+.about-stat-l { font-family: var(--font-ui); font-size: 0.72rem; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+/* Testimonials */
+.testimonials-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-top: 48px;
+}
+.testimonial-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px;
+  transition: transform 0.25s;
+}
+.testimonial-card:hover { transform: translateY(-3px); }
+.testimonial-stars { color: var(--secondary); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+.testimonial-text { font-size: 0.95rem; color: var(--text2); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gradient); display: flex; align-items: center;
+  justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+}
+.testimonial-name { font-family: var(--font-ui); font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.testimonial-role { font-size: 0.78rem; color: var(--text3); }
+
+/* Contact */
+.contact-grid { display: grid; gap: 48px; grid-template-columns: 1fr 1.2fr; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-info { }
+.contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: var(--radius);
+  background: var(--gradient); display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+}
+.contact-label { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+.contact-value { color: var(--text); font-size: 0.95rem; }
+
+/* Footer */
+.demo-footer {
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 60px 48px 32px;
+}
+@media (max-width: 768px) { .demo-footer { padding: 40px 20px 24px; } }
+.footer-grid { display: grid; gap: 40px; grid-template-columns: 2fr 1fr 1fr 1fr; max-width: 1400px; margin: 0 auto; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--secondary); margin-bottom: 12px; }
+[data-style="1"] .footer-logo { font-weight: 400; letter-spacing: 0.1em; }
+.footer-desc { font-size: 0.88rem; color: var(--text3); line-height: 1.7; }
+.footer-col-title { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text2); margin-bottom: 16px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links li a { font-size: 0.88rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+.footer-links li a:hover { color: var(--secondary); }
+.footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.footer-copy { font-family: var(--font-ui); font-size: 0.78rem; color: var(--text3); }
+
+/* Demo section background alternates */
+#demo-vehicles { background: var(--bg); }
+#demo-services { background: var(--bg2); }
+#demo-about { background: var(--bg); }
+#demo-testimonials { background: var(--bg2); }
+#demo-contact { background: var(--bg); }
+
+/* ============================================================
+   EXPORT / DOWNLOAD PANEL
+   ============================================================ */
+#export-panel {
+  background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 40px 24px;
+}
+.export-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.export-text h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--text); }
+[data-style="1"] .export-text h3 { font-weight: 400; }
+.export-text p { font-size: 0.85rem; color: var(--text2); margin-top: 4px; }
+.export-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ============================================================
+   NOTIFICATION TOAST
+   ============================================================ */
+#toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9998;
+  background: var(--surface); border: 1px solid var(--secondary);
+  border-radius: var(--radius-lg); padding: 14px 20px;
+  font-family: var(--font-ui); font-size: 0.85rem; color: var(--text);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  transform: translateY(80px) scale(0.95); opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none; max-width: 320px;
+}
+#toast.show { transform: translateY(0) scale(1); opacity: 1; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.divider { height: 1px; background: var(--border); margin: 0; }
+.mt-0 { margin-top: 0; } .mt-1 { margin-top: 8px; } .mt-2 { margin-top: 16px; } .mt-3 { margin-top: 24px; } .mt-4 { margin-top: 32px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+/* Animate in */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.5s cubic-bezier(0.4,0,0.2,1) both; }
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.2s; }
+.fade-up-d3 { animation-delay: 0.3s; }
+.fade-up-d4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- Style transition overlay -->
+<div id="style-transition"></div>
+
+<!-- Toast notification -->
+<div id="toast">✓ Action effectuée</div>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-style-btn active" onclick="switchStyle(1)">✦ Style 1 — Luxe</button>
+  <button class="mobile-style-btn" onclick="switchStyle(2)">◈ Style 2 — Moderne</button>
+  <button class="mobile-style-btn" onclick="switchStyle(3)">⚡ Style 3 — Sport</button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" id="nav-logo-text">AutoDesign Studio</div>
+    <div class="nav-styles">
+      <button class="style-btn active" id="btn-s1" onclick="switchStyle(1)">✦ Style 1 — Luxe</button>
+      <button class="style-btn" id="btn-s2" onclick="switchStyle(2)">◈ Style 2 — Moderne</button>
+      <button class="style-btn" id="btn-s3" onclick="switchStyle(3)">⚡ Style 3 — Sport</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="toggleDarkMode()" title="Mode sombre" id="theme-btn">🌙</button>
+      <button class="nav-hamburger" id="hamburger-btn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="showcase-hero">
+  <div class="hero-tag">✦ Design Showcase — Identité Visuelle</div>
+  <h1 class="hero-title fade-up">Choisissez votre identité<br>visuelle automobile</h1>
+  <p class="hero-sub fade-up fade-up-d1">Explorez trois systèmes de design distincts pour votre futur site de vente et location automobile. Comparez, visualisez, décidez.</p>
+  <div class="hero-style-label fade-up fade-up-d2">
+    <span style="font-family: var(--font-ui); font-size: 0.8rem; color: var(--text2);">Style actif :</span>
+    <span class="current-style-badge" id="current-style-display">STYLE 1 — LUXE</span>
+  </div>
+</section>
+
+<!-- PALETTE COULEURS -->
+<div class="divider"></div>
+<div class="section" id="section-palette">
+  <span class="section-label">01 — Palette</span>
+  <h2 class="section-title">Système de couleurs</h2>
+  <p class="section-desc">Chaque couleur est choisie pour créer une harmonie visuelle cohérente et une identité reconnaissable.</p>
+
+  <div class="palette-grid" id="palette-grid">
+    <!-- Filled by JS -->
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- TYPOGRAPHY -->
+<div class="section" id="section-typo">
+  <span class="section-label">02 — Typographie</span>
+  <h2 class="section-title">Système typographique</h2>
+  <p class="section-desc">Les polices définissent la personnalité et le ton du site. Une typographie soignée renforce la crédibilité et l'émotion.</p>
+
+  <div class="typo-grid" id="typo-grid">
+    <div class="typo-card">
+      <div class="typo-label">Police d'affichage</div>
+      <div class="typo-h1" id="typo-h1-ex">Titre Principal H1</div>
+      <div class="typo-h2" id="typo-h2-ex">Titre Secondaire H2</div>
+      <div class="typo-h3" id="typo-h3-ex">Titre Tertiaire H3</div>
+      <div class="typo-small" id="typo-font-name">Playfair Display</div>
+    </div>
+    <div class="typo-card">
+      <div class="typo-label">Corps de texte</div>
+      <div class="typo-body">Le texte de paragraphe représente le contenu principal du site. Une lecture fluide et confortable est essentielle pour retenir l'attention du visiteur et transmettre les informations clés.</div>
+      <div class="typo-small" id="typo-body-name">Cormorant Garamond, 1rem</div>
+    </div>
+    <div class="typo-card">
+      <div class="typo-label">Interface & Labels</div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-family: var(--font-ui); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text3);">ÉTIQUETTE — LABEL — TAG</div>
+        <div style="font-family: var(--font-ui); font-size: 0.85rem; font-weight: 500; color: var(--text2);">Texte de navigation et d'interface</div>
+        <div style="font-family: var(--font-ui); font-size: 1rem; font-weight: 700; color: var(--secondary);">Prix & Données clés</div>
+        <div style="font-family: var(--font-ui); font-size: 0.78rem; color: var(--text3);">Métadonnées et informations secondaires</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- BOUTONS -->
+<div class="section">
+  <span class="section-label">03 — Composants</span>
+  <h2 class="section-title">Boutons & Actions</h2>
+  <p class="section-desc">Les boutons guident les actions de l'utilisateur avec une hiérarchie claire et des états de survol réactifs.</p>
+  <div class="btn-showcase-grid">
+    <button class="btn-primary">✦ Voir les véhicules</button>
+    <button class="btn-secondary">Nous contacter</button>
+    <button class="btn-ghost">En savoir plus</button>
+    <button class="btn-primary" style="opacity: 0.45; cursor: not-allowed;">Indisponible</button>
+  </div>
+
+  <div class="mt-4">
+    <h3 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--text); margin-bottom: 8px;">Badges & Étiquettes</h3>
+    <div class="badge-row">
+      <span class="badge badge-primary">Nouveau</span>
+      <span class="badge badge-outline">Premium</span>
+      <span class="badge badge-muted">Occasion</span>
+      <span class="badge badge-success">Disponible</span>
+      <span class="badge badge-danger">Réservé</span>
+      <span class="badge badge-outline">Électrique</span>
+      <span class="badge badge-muted">Hybride</span>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- CARDS -->
+<div class="section">
+  <span class="section-label">04 — Cartes</span>
+  <h2 class="section-title">Composants de carte</h2>
+  <p class="section-desc">Les cartes véhicule sont l'élément central du site. Elles doivent allier esthétique et lisibilité.</p>
+  <div class="cards-showcase-grid">
+    <div class="showcase-card">
+      <div class="card-img" id="card-img-1">
+        <!-- SVG Car placeholder -->
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+          <defs><linearGradient id="cg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--secondary)" stop-opacity="0.3"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0.1"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#cg1)"/>
+          <g transform="translate(60,60)" opacity="0.7">
+            <rect x="20" y="40" width="240" height="55" rx="8" fill="var(--secondary)" opacity="0.5"/>
+            <rect x="50" y="15" width="155" height="48" rx="10" fill="var(--secondary)" opacity="0.7"/>
+            <circle cx="60" cy="95" r="20" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            <circle cx="60" cy="95" r="10" fill="var(--secondary)" opacity="0.6"/>
+            <circle cx="200" cy="95" r="20" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            <circle cx="200" cy="95" r="10" fill="var(--secondary)" opacity="0.6"/>
+          </g>
+          <text x="200" y="175" text-anchor="middle" fill="var(--text3)" font-size="12" font-family="var(--font-ui)">Berline de Prestige</text>
+        </svg>
+        <div class="vehicle-img-label">Vente</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Mercedes-Benz</div>
+        <div class="card-title">Classe S 500 AMG</div>
+        <div class="card-text">Berline de luxe ultime. Cuir Nappa, toit panoramique, système de massage 4 zones.</div>
+        <div class="card-footer">
+          <div class="card-price">125 900 €</div>
+          <span class="badge badge-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="card-img">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+          <defs><linearGradient id="cg2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--primary)" stop-opacity="0.4"/><stop offset="100%" stop-color="var(--secondary)" stop-opacity="0.2"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#cg2)"/>
+          <g transform="translate(60,60)" opacity="0.7">
+            <rect x="10" y="38" width="255" height="52" rx="5" fill="var(--secondary)" opacity="0.4"/>
+            <rect x="40" y="12" width="185" height="44" rx="6" fill="var(--secondary)" opacity="0.6"/>
+            <rect x="40" y="10" width="40" height="44" rx="4" fill="var(--accent)" opacity="0.3"/>
+            <rect x="155" y="10" width="40" height="44" rx="4" fill="var(--accent)" opacity="0.3"/>
+            <circle cx="55" cy="92" r="18" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            <circle cx="55" cy="92" r="9" fill="var(--secondary)" opacity="0.6"/>
+            <circle cx="210" cy="92" r="18" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            <circle cx="210" cy="92" r="9" fill="var(--secondary)" opacity="0.6"/>
+          </g>
+          <text x="200" y="175" text-anchor="middle" fill="var(--text3)" font-size="12" font-family="var(--font-ui)">SUV Premium</text>
+        </svg>
+        <div class="vehicle-img-label">Location</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">BMW</div>
+        <div class="card-title">X5 xDrive40i</div>
+        <div class="card-text">SUV premium 7 places. Intérieur cuir, écran 14.9", suspension pneumatique.</div>
+        <div class="card-footer">
+          <div class="card-price">189 €/j</div>
+          <span class="badge badge-success">Disponible</span>
+        </div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="card-img">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+          <defs><linearGradient id="cg3" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3"/><stop offset="100%" stop-color="var(--primary)" stop-opacity="0.2"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#cg3)"/>
+          <g transform="translate(50,65)" opacity="0.75">
+            <rect x="15" y="38" width="270" height="48" rx="4" fill="var(--secondary)" opacity="0.35"/>
+            <path d="M45,12 L100,5 L210,5 L265,38 L15,38 Z" fill="var(--secondary)" opacity="0.6"/>
+            <circle cx="60" cy="87" r="19" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            <circle cx="60" cy="87" r="9" fill="var(--secondary)" opacity="0.7"/>
+            <circle cx="220" cy="87" r="19" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            <circle cx="220" cy="87" r="9" fill="var(--secondary)" opacity="0.7"/>
+          </g>
+          <text x="200" y="175" text-anchor="middle" fill="var(--text3)" font-size="12" font-family="var(--font-ui)">Sportive Coupé</text>
+        </svg>
+        <div class="vehicle-img-label">Nouveau</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Porsche</div>
+        <div class="card-title">911 Carrera 4S</div>
+        <div class="card-text">Coupé sportif légendaire. 450 ch, 0-100 km/h en 3.4s, transmission intégrale.</div>
+        <div class="card-footer">
+          <div class="card-price">168 200 €</div>
+          <span class="badge badge-danger">Réservée</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- FORMS -->
+<div class="section">
+  <span class="section-label">05 — Formulaires</span>
+  <h2 class="section-title">Formulaires & Inputs</h2>
+  <p class="section-desc">Des formulaires clairs et accessibles pour faciliter les demandes de devis et les prises de contact.</p>
+  <div class="two-col">
+    <div class="form-showcase">
+      <div class="form-group">
+        <label class="form-label">Votre nom</label>
+        <input class="form-input" type="text" placeholder="Jean Dupont">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="jean@exemple.fr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type de service</label>
+        <select class="form-select">
+          <option>Achat de véhicule</option>
+          <option>Location courte durée</option>
+          <option>Location longue durée</option>
+          <option>Service après-vente</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" rows="3" placeholder="Votre demande..."></textarea>
+      </div>
+      <button class="btn-primary">Envoyer la demande →</button>
+    </div>
+    <div>
+      <div class="nav-example">
+        <div class="nav-example-inner">
+          <div class="nav-ex-logo" id="nav-ex-logo">AutoPrestige</div>
+          <ul class="nav-ex-links">
+            <li><a href="#">Véhicules</a></li>
+            <li><a href="#">Location</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+          <button class="btn-primary" style="padding: 10px 18px; font-size: 0.75rem;">Devis →</button>
+        </div>
+      </div>
+      <div class="mt-3">
+        <div class="icons-grid">
+          <div class="icon-item"><span>🚗</span><div class="icon-label">Vente</div></div>
+          <div class="icon-item"><span>🔑</span><div class="icon-label">Location</div></div>
+          <div class="icon-item"><span>🔧</span><div class="icon-label">Service</div></div>
+          <div class="icon-item"><span>⭐</span><div class="icon-label">Premium</div></div>
+          <div class="icon-item"><span>📍</span><div class="icon-label">GPS</div></div>
+          <div class="icon-item"><span>🛡️</span><div class="icon-label">Garantie</div></div>
+          <div class="icon-item"><span>⚡</span><div class="icon-label">Électrique</div></div>
+          <div class="icon-item"><span>🏆</span><div class="icon-label">Récompense</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- COMPARISON PANEL -->
+<section id="comparison">
+  <div class="section">
+    <span class="section-label">06 — Comparaison</span>
+    <h2 class="section-title">Comparatif des 3 styles</h2>
+    <p class="section-desc">Une vue synthétique pour comparer les atouts, l'usage recommandé et la philosophie de chaque identité visuelle.</p>
+
+    <div class="comparison-grid" id="comparison-grid">
+      <!-- Card Style 1 -->
+      <div class="comparison-card active-style" id="comp-1">
+        <div class="comp-style-num">1</div>
+        <div class="comp-palette">
+          <div class="comp-swatch" style="background:#1a1a1a;"></div>
+          <div class="comp-swatch" style="background:#C9A84C;"></div>
+          <div class="comp-swatch" style="background:#F5D78E;"></div>
+          <div class="comp-swatch" style="background:#f0ebe0;"></div>
+        </div>
+        <div class="comp-name">LUXE</div>
+        <div class="comp-subtitle">Prestige & Raffinement</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Palette</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Noir profond · Or chaud · Crème · Champagne</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Typographie</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Playfair Display · Cormorant Garamond</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Style global</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Editorial · Sobre · Élégant · Intemporel</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Avantages</div>
+        <ul class="comp-pros">
+          <li>Ideal pour la clientèle haut de gamme</li>
+          <li>Renforce la valeur perçue des véhicules</li>
+          <li>Démarque face à la concurrence</li>
+          <li>Expérience immersive et émotionnelle</li>
+        </ul>
+        <div class="comp-usage">
+          <strong>Usage recommandé :</strong> Concessionnaire luxe, marques premium (Mercedes, BMW, Porsche, Ferrari). Cible 35-65 ans, fort pouvoir d'achat.
+        </div>
+        <button class="comp-select-btn" onclick="switchStyle(1)">Sélectionner ce style</button>
+      </div>
+
+      <!-- Card Style 2 -->
+      <div class="comparison-card" id="comp-2">
+        <div class="comp-style-num">2</div>
+        <div class="comp-palette">
+          <div class="comp-swatch" style="background:#0A3D8F;"></div>
+          <div class="comp-swatch" style="background:#1E6DE5;"></div>
+          <div class="comp-swatch" style="background:#4A9EFF;"></div>
+          <div class="comp-swatch" style="background:#F8FAFE;"></div>
+        </div>
+        <div class="comp-name">MODERNE</div>
+        <div class="comp-subtitle">Clarté & Professionnalisme</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Palette</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Bleu marine · Bleu vif · Ciel · Blanc pur</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Typographie</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Inter (toutes fontes) · Clean & Lisible</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Style global</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Corporate · Clair · Rassurant · Moderne</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Avantages</div>
+        <ul class="comp-pros">
+          <li>Confiance et crédibilité immédiates</li>
+          <li>Accessible à toutes les tranches d'âge</li>
+          <li>Excellent taux de conversion</li>
+          <li>Compatible avec les flottes B2B</li>
+        </ul>
+        <div class="comp-usage">
+          <strong>Usage recommandé :</strong> Concession généraliste, flottes entreprise, location courte durée. Cible large, 25-60 ans, toutes catégories.
+        </div>
+        <button class="comp-select-btn" onclick="switchStyle(2)">Sélectionner ce style</button>
+      </div>
+
+      <!-- Card Style 3 -->
+      <div class="comparison-card" id="comp-3">
+        <div class="comp-style-num">3</div>
+        <div class="comp-palette">
+          <div class="comp-swatch" style="background:#1C1C1E;"></div>
+          <div class="comp-swatch" style="background:#E31B23;"></div>
+          <div class="comp-swatch" style="background:#FF4D55;"></div>
+          <div class="comp-swatch" style="background:#F2F2F7;"></div>
+        </div>
+        <div class="comp-name">SPORT</div>
+        <div class="comp-subtitle">Dynamisme & Performance</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Palette</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Noir carbone · Rouge course · Rouge vif · Blanc</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Typographie</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Oswald · Barlow · Impact visuel fort</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Style global</div>
+        <div style="font-size: 0.85rem; color: var(--text2);">Energique · Brut · Impactant · Audacieux</div>
+        <div class="comp-divider"></div>
+        <div class="comp-section-title">Avantages</div>
+        <ul class="comp-pros">
+          <li>Fort impact visuel et mémorabilité</li>
+          <li>Attire les passionnés de sport auto</li>
+          <li>Génère de l'engagement sur réseaux sociaux</li>
+          <li>Différenciation radicale du marché</li>
+        </ul>
+        <div class="comp-usage">
+          <strong>Usage recommandé :</strong> Spécialiste sportives & tuning, marques performantes (Audi RS, AMG, M Sport). Cible 18-45 ans, passionnés d'automobiles.
+        </div>
+        <button class="comp-select-btn" onclick="switchStyle(3)">Sélectionner ce style</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO TOGGLE -->
+<div id="demo-toggle-section">
+  <p style="font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin-bottom: 20px;">Aperçu complet</p>
+  <h2 style="font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--text); margin-bottom: 12px;">Voir un exemple réel</h2>
+  <p style="font-size: 0.95rem; color: var(--text2); max-width: 500px; margin: 0 auto 32px; line-height: 1.7;">Découvrez un aperçu complet de votre futur site automobile avec le style sélectionné appliqué à toutes les sections.</p>
+  <button class="demo-toggle-btn" id="demo-btn" onclick="toggleDemo()">
+    <span>🚀 Voir le site en action</span>
+    <span class="arrow">▼</span>
+  </button>
+</div>
+
+<!-- EXPORT PANEL -->
+<section id="export-panel">
+  <div class="export-inner">
+    <div class="export-text">
+      <h3>Exporter votre sélection</h3>
+      <p>Téléchargez les détails du style sélectionné en PDF ou capturez l'écran.</p>
+    </div>
+    <div class="export-btns">
+      <button class="btn-secondary" onclick="exportPDF()">📄 Export PDF</button>
+      <button class="btn-ghost" onclick="takeScreenshot()">📸 Capture écran</button>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO SECTION -->
+<section id="live-demo">
+
+  <!-- Demo Navbar -->
+  <div class="demo-hero" id="demo-hero-section">
+    <div class="demo-hero-bg" id="demo-bg" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 700%22><defs><linearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 stop-color=%22%23111%22/><stop offset=%22100%25%22 stop-color=%22%23333%22/></linearGradient></defs><rect fill=%22url(%23g)%22 width=%221200%22 height=%22700%22/><circle cx=%22900%22 cy=%22200%22 r=%22300%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.03)%22 stroke-width=%22100%22/><circle cx=%22300%22 cy=%22500%22 r=%22200%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.02)%22 stroke-width=%2280%22/></svg>');"></div>
+    <div class="demo-hero-overlay"></div>
+
+    <nav class="demo-nav">
+      <div class="demo-nav-inner">
+        <div class="demo-nav-logo" id="demo-logo">AutoPrestige</div>
+        <ul class="demo-nav-links">
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Véhicules</a></li>
+          <li><a href="#">Location</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <button class="btn-primary" style="font-size: 0.78rem; padding: 10px 20px;">Devis Gratuit →</button>
+      </div>
+    </nav>
+
+    <div class="demo-hero-content">
+      <div class="demo-hero-tag" id="demo-hero-tag">✦ Concessionnaire Officiel</div>
+      <h1 class="demo-hero-title" id="demo-hero-title">L'Excellence<br>Automobile</h1>
+      <p class="demo-hero-sub" id="demo-hero-sub">Découvrez notre sélection exclusive de véhicules neufs et d'occasion. Location et vente avec un service personnalisé d'exception.</p>
+      <div class="demo-hero-btns">
+        <button class="btn-primary" style="font-size: 0.9rem; padding: 16px 32px;">Voir nos véhicules →</button>
+        <button class="btn-ghost" style="color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.3); font-size: 0.9rem; padding: 16px 32px;">📞 Appeler maintenant</button>
+      </div>
+      <div class="demo-hero-stats">
+        <div class="demo-stat"><div class="demo-stat-num">500+</div><div class="demo-stat-label">Véhicules en stock</div></div>
+        <div class="demo-stat"><div class="demo-stat-num">12 ans</div><div class="demo-stat-label">D'excellence</div></div>
+        <div class="demo-stat"><div class="demo-stat-num">4.9★</div><div class="demo-stat-label">Note clients</div></div>
+        <div class="demo-stat"><div class="demo-stat-num">98%</div><div class="demo-stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicles Section -->
+  <section id="demo-vehicles">
+    <div class="demo-section">
+      <span class="section-label">Catalogue</span>
+      <h2 class="section-title">Véhicules en vedette</h2>
+      <p class="section-desc">Une sélection triée sur le volet des plus belles automobiles disponibles à la vente et à la location.</p>
+      <div class="vehicles-grid">
+        <!-- Vehicle 1 -->
+        <div class="vehicle-card">
+          <div class="vehicle-img">
+            <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+              <defs><radialGradient id="vg1" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="var(--secondary)" stop-opacity="0.2"/><stop offset="100%" stop-color="var(--bg)" stop-opacity="0"/></radialGradient></defs>
+              <rect width="380" height="200" fill="var(--bg2)"/>
+              <ellipse cx="190" cy="130" rx="150" ry="12" fill="rgba(0,0,0,0.3)"/>
+              <g transform="translate(50,45)">
+                <rect x="20" y="50" width="240" height="60" rx="10" fill="var(--secondary)" opacity="0.6"/>
+                <rect x="55" y="20" width="155" height="55" rx="12" fill="var(--secondary)" opacity="0.8"/>
+                <rect x="65" y="22" width="50" height="48" rx="4" fill="var(--accent)" opacity="0.25"/>
+                <rect x="145" y="22" width="50" height="48" rx="4" fill="var(--accent)" opacity="0.25"/>
+                <rect x="0" y="68" width="20" height="28" rx="4" fill="var(--secondary)" opacity="0.4"/>
+                <rect x="260" y="68" width="20" height="28" rx="4" fill="var(--secondary)" opacity="0.4"/>
+                <circle cx="65" cy="112" r="22" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="65" cy="112" r="10" fill="var(--secondary)" opacity="0.5"/>
+                <circle cx="215" cy="112" r="22" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="215" cy="112" r="10" fill="var(--secondary)" opacity="0.5"/>
+              </g>
+              <rect x="0" y="0" width="380" height="200" fill="url(#vg1)"/>
+              <text x="190" y="185" text-anchor="middle" fill="var(--text3)" font-size="11" font-family="sans-serif" opacity="0.6">Mercedes-Benz S-Class</text>
+            </svg>
+            <div class="vehicle-img-label">Vente</div>
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-brand">Mercedes-Benz</div>
+            <div class="vehicle-model">Classe S 500 L AMG</div>
+            <div class="vehicle-specs">
+              <span class="vehicle-spec">⛽ Essence</span>
+              <span class="vehicle-spec">🔄 Automatique</span>
+              <span class="vehicle-spec">📅 2024</span>
+              <span class="vehicle-spec">🏎️ 435 ch</span>
+            </div>
+            <div class="vehicle-footer">
+              <div class="vehicle-price">125 900 €</div>
+              <div class="vehicle-avail">Disponible</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle 2 -->
+        <div class="vehicle-card">
+          <div class="vehicle-img">
+            <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+              <rect width="380" height="200" fill="var(--bg2)"/>
+              <ellipse cx="190" cy="135" rx="155" ry="10" fill="rgba(0,0,0,0.3)"/>
+              <g transform="translate(40,40)">
+                <rect x="10" y="45" width="275" height="68" rx="8" fill="var(--primary)" opacity="0.5"/>
+                <rect x="35" y="14" width="215" height="55" rx="10" fill="var(--secondary)" opacity="0.7"/>
+                <rect x="42" y="16" width="55" height="50" rx="6" fill="var(--accent)" opacity="0.2"/>
+                <rect x="158" y="16" width="55" height="50" rx="6" fill="var(--accent)" opacity="0.2"/>
+                <rect x="0" y="55" width="10" height="42" rx="3" fill="var(--secondary)" opacity="0.3"/>
+                <rect x="285" y="55" width="10" height="42" rx="3" fill="var(--secondary)" opacity="0.3"/>
+                <circle cx="72" cy="115" r="24" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="72" cy="115" r="11" fill="var(--secondary)" opacity="0.5"/>
+                <circle cx="228" cy="115" r="24" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="228" cy="115" r="11" fill="var(--secondary)" opacity="0.5"/>
+              </g>
+              <text x="190" y="185" text-anchor="middle" fill="var(--text3)" font-size="11" font-family="sans-serif" opacity="0.6">BMW X5</text>
+            </svg>
+            <div class="vehicle-img-label">Location</div>
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-brand">BMW</div>
+            <div class="vehicle-model">X5 xDrive40d M Sport</div>
+            <div class="vehicle-specs">
+              <span class="vehicle-spec">⛽ Diesel</span>
+              <span class="vehicle-spec">🔄 Automatique</span>
+              <span class="vehicle-spec">📅 2024</span>
+              <span class="vehicle-spec">👥 7 places</span>
+            </div>
+            <div class="vehicle-footer">
+              <div class="vehicle-price">189 €/jour</div>
+              <div class="vehicle-avail">Disponible</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle 3 -->
+        <div class="vehicle-card">
+          <div class="vehicle-img">
+            <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+              <rect width="380" height="200" fill="var(--bg2)"/>
+              <ellipse cx="190" cy="132" rx="145" ry="10" fill="rgba(0,0,0,0.4)"/>
+              <g transform="translate(45,50)">
+                <rect x="15" y="44" width="265" height="55" rx="6" fill="var(--primary)" opacity="0.6"/>
+                <path d="M50,18 L105,8 L205,8 L260,44 L15,44 Z" fill="var(--secondary)" opacity="0.75"/>
+                <rect x="55" y="10" width="50" height="33" rx="5" fill="var(--accent)" opacity="0.25"/>
+                <rect x="170" y="10" width="50" height="33" rx="5" fill="var(--accent)" opacity="0.2"/>
+                <circle cx="65" cy="100" r="21" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="65" cy="100" r="10" fill="var(--secondary)" opacity="0.6"/>
+                <circle cx="225" cy="100" r="21" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="225" cy="100" r="10" fill="var(--secondary)" opacity="0.6"/>
+              </g>
+              <text x="190" y="185" text-anchor="middle" fill="var(--text3)" font-size="11" font-family="sans-serif" opacity="0.6">Porsche 911</text>
+            </svg>
+            <div class="vehicle-img-label">Sportive</div>
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-brand">Porsche</div>
+            <div class="vehicle-model">911 Carrera 4S Cabriolet</div>
+            <div class="vehicle-specs">
+              <span class="vehicle-spec">⛽ Essence</span>
+              <span class="vehicle-spec">🔄 PDK</span>
+              <span class="vehicle-spec">📅 2024</span>
+              <span class="vehicle-spec">🏎️ 450 ch</span>
+            </div>
+            <div class="vehicle-footer">
+              <div class="vehicle-price">168 200 €</div>
+              <div class="vehicle-avail" style="color: #FF9500;">Sur commande</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle 4 -->
+        <div class="vehicle-card">
+          <div class="vehicle-img">
+            <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+              <rect width="380" height="200" fill="var(--bg2)"/>
+              <ellipse cx="190" cy="135" rx="150" ry="11" fill="rgba(0,0,0,0.3)"/>
+              <g transform="translate(35,42)">
+                <rect x="5" y="48" width="290" height="65" rx="8" fill="var(--primary)" opacity="0.4"/>
+                <rect x="30" y="18" width="240" height="56" rx="9" fill="var(--secondary)" opacity="0.65"/>
+                <rect x="40" y="20" width="58" height="52" rx="6" fill="var(--accent)" opacity="0.2"/>
+                <rect x="190" y="20" width="58" height="52" rx="6" fill="var(--accent)" opacity="0.2"/>
+                <circle cx="75" cy="115" r="23" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="75" cy="115" r="10" fill="var(--secondary)" opacity="0.5"/>
+                <circle cx="240" cy="115" r="23" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="240" cy="115" r="10" fill="var(--secondary)" opacity="0.5"/>
+                <rect x="0" y="68" width="5" height="30" rx="2" fill="var(--secondary)" opacity="0.3"/>
+              </g>
+              <text x="190" y="185" text-anchor="middle" fill="var(--text3)" font-size="11" font-family="sans-serif" opacity="0.6">Tesla Model S</text>
+            </svg>
+            <div class="vehicle-img-label">Électrique</div>
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-brand">Tesla</div>
+            <div class="vehicle-model">Model S Plaid</div>
+            <div class="vehicle-specs">
+              <span class="vehicle-spec">⚡ Électrique</span>
+              <span class="vehicle-spec">🔄 1 vitesse</span>
+              <span class="vehicle-spec">📅 2024</span>
+              <span class="vehicle-spec">🏎️ 1020 ch</span>
+            </div>
+            <div class="vehicle-footer">
+              <div class="vehicle-price">109 990 €</div>
+              <div class="vehicle-avail">Disponible</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle 5 -->
+        <div class="vehicle-card">
+          <div class="vehicle-img">
+            <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+              <rect width="380" height="200" fill="var(--bg2)"/>
+              <ellipse cx="190" cy="133" rx="148" ry="11" fill="rgba(0,0,0,0.3)"/>
+              <g transform="translate(48,48)">
+                <rect x="18" y="47" width="250" height="58" rx="7" fill="var(--secondary)" opacity="0.45"/>
+                <rect x="42" y="16" width="192" height="50" rx="8" fill="var(--secondary)" opacity="0.7"/>
+                <rect x="50" y="18" width="46" height="45" rx="5" fill="var(--accent)" opacity="0.22"/>
+                <rect x="182" y="18" width="46" height="45" rx="5" fill="var(--accent)" opacity="0.22"/>
+                <circle cx="70" cy="107" r="22" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="70" cy="107" r="10" fill="var(--secondary)" opacity="0.5"/>
+                <circle cx="220" cy="107" r="22" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="220" cy="107" r="10" fill="var(--secondary)" opacity="0.5"/>
+              </g>
+              <text x="190" y="185" text-anchor="middle" fill="var(--text3)" font-size="11" font-family="sans-serif" opacity="0.6">Audi RS6</text>
+            </svg>
+            <div class="vehicle-img-label">Vente</div>
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-brand">Audi</div>
+            <div class="vehicle-model">RS6 Avant Performance</div>
+            <div class="vehicle-specs">
+              <span class="vehicle-spec">⛽ Hybride</span>
+              <span class="vehicle-spec">🔄 Automatique</span>
+              <span class="vehicle-spec">📅 2024</span>
+              <span class="vehicle-spec">🏎️ 630 ch</span>
+            </div>
+            <div class="vehicle-footer">
+              <div class="vehicle-price">148 500 €</div>
+              <div class="vehicle-avail">Disponible</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle 6 -->
+        <div class="vehicle-card">
+          <div class="vehicle-img">
+            <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:var(--bg2)">
+              <rect width="380" height="200" fill="var(--bg2)"/>
+              <ellipse cx="190" cy="134" rx="152" ry="11" fill="rgba(0,0,0,0.3)"/>
+              <g transform="translate(42,44)">
+                <rect x="12" y="46" width="268" height="62" rx="9" fill="var(--primary)" opacity="0.55"/>
+                <rect x="38" y="15" width="220" height="54" rx="10" fill="var(--secondary)" opacity="0.7"/>
+                <rect x="48" y="17" width="52" height="49" rx="6" fill="var(--accent)" opacity="0.2"/>
+                <rect x="188" y="17" width="52" height="49" rx="6" fill="var(--accent)" opacity="0.2"/>
+                <circle cx="72" cy="110" r="23" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="72" cy="110" r="10" fill="var(--secondary)" opacity="0.5"/>
+                <circle cx="232" cy="110" r="23" fill="var(--bg3)" stroke="var(--secondary)" stroke-width="4"/>
+                <circle cx="232" cy="110" r="10" fill="var(--secondary)" opacity="0.5"/>
+              </g>
+              <text x="190" y="185" text-anchor="middle" fill="var(--text3)" font-size="11" font-family="sans-serif" opacity="0.6">Range Rover Sport</text>
+            </svg>
+            <div class="vehicle-img-label">Location</div>
+          </div>
+          <div class="vehicle-body">
+            <div class="vehicle-brand">Land Rover</div>
+            <div class="vehicle-model">Range Rover Sport HSE</div>
+            <div class="vehicle-specs">
+              <span class="vehicle-spec">⛽ Hybride</span>
+              <span class="vehicle-spec">🔄 Automatique</span>
+              <span class="vehicle-spec">📅 2024</span>
+              <span class="vehicle-spec">👥 5 places</span>
+            </div>
+            <div class="vehicle-footer">
+              <div class="vehicle-price">249 €/jour</div>
+              <div class="vehicle-avail">Disponible</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 40px;">
+        <button class="btn-secondary">Voir tout le catalogue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="demo-services">
+    <div class="demo-section">
+      <span class="section-label">Nos services</span>
+      <h2 class="section-title">Ce que nous proposons</h2>
+      <p class="section-desc">Un accompagnement complet pour tous vos besoins automobiles, de l'achat à l'entretien.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🚗</div>
+          <div class="service-title">Vente de Véhicules</div>
+          <div class="service-desc">Neuf, occasion premium et véhicules de démonstration. Financement sur mesure avec nos partenaires bancaires agréés.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔑</div>
+          <div class="service-title">Location Courte Durée</div>
+          <div class="service-desc">De 1 jour à plusieurs semaines. Plus de 80 véhicules disponibles. Livraison à domicile ou en agence, 7j/7.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📋</div>
+          <div class="service-title">Location Longue Durée</div>
+          <div class="service-desc">Contrats de 12 à 60 mois pour particuliers et entreprises. Entretien inclus, sans surprise budgétaire.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <div class="service-title">Service Après-Vente</div>
+          <div class="service-desc">Atelier agréé avec techniciens certifiés. Révisions, réparations, carrosserie et préparation véhicule.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💼</div>
+          <div class="service-title">Solutions Entreprises</div>
+          <div class="service-desc">Gestion de flotte complète pour PME et grands comptes. Facturation centralisée et reporting mensuel.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⭐</div>
+          <div class="service-title">Conciergerie Premium</div>
+          <div class="service-desc">Service blanc-gants pour notre clientèle privilégiée. Conseiller dédié, accueil VIP et véhicule de prêt.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="demo-about">
+    <div class="demo-section">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-label">À propos</span>
+          <h2 class="section-title">Plus de 12 ans d'excellence automobile</h2>
+          <p style="color: var(--text2); line-height: 1.8; margin-bottom: 16px;">Fondé en 2012, AutoPrestige est devenu la référence régionale pour l'achat et la location de véhicules haut de gamme. Notre philosophie repose sur trois piliers : l'excellence du produit, la qualité du service, et la satisfaction durable de nos clients.</p>
+          <p style="color: var(--text2); line-height: 1.8; margin-bottom: 28px;">Notre équipe de 45 professionnels passionnés vous accompagne à chaque étape, de la sélection du véhicule jusqu'à la remise des clés et au-delà.</p>
+          <button class="btn-primary">Découvrir notre histoire →</button>
+          <div class="about-stats">
+            <div class="about-stat"><div class="about-stat-n">500+</div><div class="about-stat-l">Véhicules</div></div>
+            <div class="about-stat"><div class="about-stat-n">8 500</div><div class="about-stat-l">Clients</div></div>
+            <div class="about-stat"><div class="about-stat-n">45</div><div class="about-stat-l">Experts</div></div>
+          </div>
+        </div>
+        <div class="about-img">
+          <svg viewBox="0 0 500 375" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--bg3)"/>
+                <stop offset="100%" stop-color="var(--bg2)"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="375" fill="url(#ag)"/>
+            <!-- Building -->
+            <rect x="80" y="100" width="340" height="220" fill="var(--primary)" opacity="0.3" rx="4"/>
+            <rect x="100" y="80" width="300" height="240" fill="var(--bg2)" stroke="var(--border)" stroke-width="1" rx="4"/>
+            <!-- Windows -->
+            <rect x="130" y="110" width="55" height="40" rx="3" fill="var(--secondary)" opacity="0.2"/>
+            <rect x="210" y="110" width="55" height="40" rx="3" fill="var(--secondary)" opacity="0.15"/>
+            <rect x="290" y="110" width="55" height="40" rx="3" fill="var(--secondary)" opacity="0.2"/>
+            <rect x="130" y="175" width="55" height="40" rx="3" fill="var(--secondary)" opacity="0.15"/>
+            <rect x="210" y="175" width="55" height="40" rx="3" fill="var(--secondary)" opacity="0.2"/>
+            <rect x="290" y="175" width="55" height="40" rx="3" fill="var(--secondary)" opacity="0.15"/>
+            <!-- Door -->
+            <rect x="195" y="255" width="80" height="65" rx="4" fill="var(--secondary)" opacity="0.3"/>
+            <!-- Logo on building -->
+            <text x="250" y="250" text-anchor="middle" font-size="11" fill="var(--secondary)" opacity="0.6" font-family="sans-serif" font-weight="bold">AUTOPRESTIGE</text>
+            <!-- Car in front -->
+            <g transform="translate(110,280)">
+              <rect x="20" y="18" width="230" height="44" rx="6" fill="var(--secondary)" opacity="0.5"/>
+              <rect x="50" y="4" width="145" height="36" rx="8" fill="var(--secondary)" opacity="0.7"/>
+              <circle cx="58" cy="64" r="16" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+              <circle cx="212" cy="64" r="16" fill="var(--bg)" stroke="var(--secondary)" stroke-width="3"/>
+            </g>
+            <!-- Ground -->
+            <rect x="0" y="340" width="500" height="35" fill="var(--bg3)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="demo-testimonials">
+    <div class="demo-section">
+      <span class="section-label">Témoignages</span>
+      <h2 class="section-title">Ce que disent nos clients</h2>
+      <p class="section-desc">Plus de 8 500 clients nous font confiance. Voici quelques avis vérifiés.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Une expérience d'achat irréprochable. Conseiller attentif, démarches simplifiées et livraison dans les délais. Je recommande vivement AutoPrestige pour tout achat haut de gamme."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">👨‍💼</div>
+            <div><div class="testimonial-name">Philippe Moreau</div><div class="testimonial-role">PDG — Acheteur Mercedes S500</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Location d'un Range Rover pour 3 semaines. Véhicule impeccable, service de livraison à l'aéroport, aucun problème. Une équipe professionnelle et disponible."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">👩‍💼</div>
+            <div><div class="testimonial-name">Sophie Laurent</div><div class="testimonial-role">Directrice Commerciale</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Flotte de 12 véhicules gérée par AutoPrestige depuis 2 ans. Facturation claire, maintenance incluse, interlocuteur unique. Exactement ce dont une PME a besoin."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">👨‍🔧</div>
+            <div><div class="testimonial-name">Marc Dubois</div><div class="testimonial-role">Directeur Général — TechSolutions</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="demo-contact">
+    <div class="demo-section">
+      <div class="contact-grid">
+        <div>
+          <span class="section-label">Contact</span>
+          <h2 class="section-title">Parlons de votre projet</h2>
+          <p class="section-desc" style="margin-bottom: 36px;">Notre équipe est disponible 7j/7 pour répondre à toutes vos demandes.</p>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><div class="contact-label">Adresse</div><div class="contact-value">15 Avenue des Champs-Élysées, 75008 Paris</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><div class="contact-label">Téléphone</div><div class="contact-value">+33 1 23 45 67 89</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><div class="contact-label">Email</div><div class="contact-value">contact@autoprestige.fr</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div><div class="contact-label">Horaires</div><div class="contact-value">Lun–Ven 9h–19h · Sam 10h–17h · Dim sur RDV</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input class="form-input" type="text" placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="votre@email.fr">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <input class="form-input" type="tel" placeholder="+33 6 00 00 00 00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Objet de la demande</label>
+            <select class="form-select">
+              <option>Achat d'un véhicule</option>
+              <option>Location courte durée</option>
+              <option>Location longue durée</option>
+              <option>Flotte entreprise</option>
+              <option>Service après-vente</option>
+              <option>Autre demande</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" rows="4" placeholder="Décrivez votre projet..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content: center;">Envoyer ma demande →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="demo-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo" id="demo-footer-logo">AutoPrestige</div>
+        <div class="footer-desc">Votre concessionnaire premium depuis 2012. Vente, location et service automobile haut de gamme en région parisienne.</div>
+        <div style="display:flex; gap:12px; margin-top: 20px;">
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;">📘</div>
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;">📸</div>
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;">💼</div>
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;">📺</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Véhicules</div>
+        <ul class="footer-links">
+          <li><a href="#">Berlines premium</a></li>
+          <li><a href="#">SUV & 4x4</a></li>
+          <li><a href="#">Sportives</a></li>
+          <li><a href="#">Électriques</a></li>
+          <li><a href="#">Occasion certifiée</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Location courte durée</a></li>
+          <li><a href="#">Location longue durée</a></li>
+          <li><a href="#">Flotte entreprise</a></li>
+          <li><a href="#">Financement</a></li>
+          <li><a href="#">Assurance</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Informations</div>
+        <ul class="footer-links">
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Carrières</a></li>
+          <li><a href="#">Presse</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 AutoPrestige. Tous droits réservés.</div>
+      <div style="display:flex; gap:16px;">
+        <a href="#" style="font-family: var(--font-ui); font-size: 0.75rem; color: var(--text3); text-decoration: none;">CGV</a>
+        <a href="#" style="font-family: var(--font-ui); font-size: 0.75rem; color: var(--text3); text-decoration: none;">RGPD</a>
+        <a href="#" style="font-family: var(--font-ui); font-size: 0.75rem; color: var(--text3); text-decoration: none;">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+</section><!-- end live demo -->
+
+</main>
+
+<script>
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentStyle = 1;
+let darkMode = false;
+let demoOpen = false;
+
+/* ============================================================
+   STYLE DATA
+   ============================================================ */
+const styleData = {
+  1: {
+    name: 'STYLE 1 — LUXE',
+    displayName: 'LUXE',
+    subtitle: 'Prestige & Raffinement',
+    logoName: 'AutoPrestige',
+    heroTitle: "L'Excellence\nAutomobile",
+    heroTag: '✦ Concessionnaire Officiel',
+    heroSub: 'Découvrez notre sélection exclusive de véhicules neufs et d\'occasion. Location et vente avec un service personnalisé d\'exception.',
+    typoH1: 'Titre Principal H1',
+    typoH2: 'Titre Secondaire H2',
+    typoH3: 'Titre Tertiaire H3',
+    fontName: 'Playfair Display',
+    bodyFont: 'Cormorant Garamond, 1rem',
+    colors: [
+      { hex: '#0d0d0d', name: 'Noir Profond', role: 'Arrière-plan principal' },
+      { hex: '#C9A84C', name: 'Or Luxe', role: 'Couleur principale' },
+      { hex: '#F5D78E', name: 'Or Clair', role: 'Accent & surbrillance' },
+      { hex: '#1a1a1a', name: 'Charbon', role: 'Surfaces & cartes' },
+      { hex: '#f0ebe0', name: 'Crème Ivoire', role: 'Texte principal' },
+      { hex: '#a89070', name: 'Or Terni', role: 'Texte secondaire' },
+    ]
+  },
+  2: {
+    name: 'STYLE 2 — MODERNE',
+    displayName: 'MODERNE',
+    subtitle: 'Clarté & Professionnalisme',
+    logoName: 'AutoFleet',
+    heroTitle: "Votre Mobilité\nProfessionnelle",
+    heroTag: '◈ Concessionnaire & Location',
+    heroSub: 'Des solutions automobiles adaptées à vos besoins. Vente, location courte et longue durée pour particuliers et entreprises.',
+    typoH1: 'Clear Bold H1',
+    typoH2: 'Section Title H2',
+    typoH3: 'Card Heading H3',
+    fontName: 'Inter Bold 700',
+    bodyFont: 'Inter Regular, 1rem',
+    colors: [
+      { hex: '#F8FAFE', name: 'Blanc Pur', role: 'Arrière-plan principal' },
+      { hex: '#0A3D8F', name: 'Bleu Marine', role: 'Couleur principale' },
+      { hex: '#1E6DE5', name: 'Bleu Vif', role: 'Couleur secondaire' },
+      { hex: '#4A9EFF', name: 'Bleu Ciel', role: 'Accent & liens' },
+      { hex: '#0D1B2A', name: 'Bleu Nuit', role: 'Texte principal' },
+      { hex: '#4A6080', name: 'Ardoise', role: 'Texte secondaire' },
+    ]
+  },
+  3: {
+    name: 'STYLE 3 — SPORT',
+    displayName: 'SPORT',
+    subtitle: 'Dynamisme & Performance',
+    logoName: 'AutoSport',
+    heroTitle: "PERFORMANCE\nSANS LIMITE",
+    heroTag: '⚡ Spécialiste Sport & Performance',
+    heroSub: 'Les voitures les plus performantes du marché. Achetez ou louez votre prochaine machine de guerre. 0 à 100 en quelques secondes.',
+    typoH1: 'IMPACT TITLE H1',
+    typoH2: 'SECTION TITLE H2',
+    typoH3: 'CARD TITLE H3',
+    fontName: 'Oswald Bold 700',
+    bodyFont: 'Barlow Regular, 1rem',
+    colors: [
+      { hex: '#111113', name: 'Noir Carbone', role: 'Arrière-plan principal' },
+      { hex: '#E31B23', name: 'Rouge Course', role: 'Couleur principale' },
+      { hex: '#FF4D55', name: 'Rouge Vif', role: 'Accent & hover' },
+      { hex: '#1C1C1E', name: 'Acier Sombre', role: 'Surfaces & cartes' },
+      { hex: '#F2F2F7', name: 'Blanc Titane', role: 'Texte principal' },
+      { hex: '#8E8E93', name: 'Gris Métal', role: 'Texte secondaire' },
+    ]
+  }
+};
+
+/* ============================================================
+   SWITCH STYLE
+   ============================================================ */
+function switchStyle(n) {
+  if (n === currentStyle) return;
+
+  const overlay = document.getElementById('style-transition');
+  overlay.classList.add('active');
+
+  setTimeout(() => {
+    currentStyle = n;
+    document.documentElement.setAttribute('data-style', n);
+
+    // Update nav buttons
+    [1,2,3].forEach(i => {
+      document.getElementById('btn-s'+i).classList.toggle('active', i === n);
+    });
+
+    // Update mobile buttons
+    document.querySelectorAll('.mobile-style-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i+1 === n);
+    });
+
+    // Update comparison cards
+    [1,2,3].forEach(i => {
+      document.getElementById('comp-'+i).classList.toggle('active-style', i === n);
+    });
+
+    // Update content
+    updateContent(n);
+
+    // Update demo logo names
+    const d = styleData[n];
+    document.getElementById('nav-logo-text').textContent = 'AutoDesign Studio';
+    document.getElementById('demo-logo').textContent = d.logoName;
+    document.getElementById('demo-footer-logo').textContent = d.logoName;
+    document.getElementById('nav-ex-logo').textContent = d.logoName;
+
+    overlay.classList.remove('active');
+  }, 300);
+}
+
+function updateContent(n) {
+  const d = styleData[n];
+
+  // Current style display
+  document.getElementById('current-style-display').textContent = d.name;
+
+  // Typography
+  document.getElementById('typo-h1-ex').textContent = d.typoH1;
+  document.getElementById('typo-h2-ex').textContent = d.typoH2;
+  document.getElementById('typo-h3-ex').textContent = d.typoH3;
+  document.getElementById('typo-font-name').textContent = d.fontName;
+  document.getElementById('typo-body-name').textContent = d.bodyFont;
+
+  // Colors
+  const pg = document.getElementById('palette-grid');
+  pg.innerHTML = d.colors.map(c => `
+    <div class="color-card">
+      <div class="color-swatch" style="background:${c.hex}">
+        <div class="color-check">✓</div>
+      </div>
+      <div class="color-info">
+        <div class="color-name">${c.name}</div>
+        <div class="color-hex">${c.hex.toUpperCase()}</div>
+        <div class="color-role">${c.role}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Demo hero content
+  const lines = d.heroTitle.split('\n');
+  document.getElementById('demo-hero-title').innerHTML = lines.join('<br>');
+  document.getElementById('demo-hero-tag').textContent = d.heroTag;
+  document.getElementById('demo-hero-sub').textContent = d.heroSub;
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+function toggleDarkMode() {
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  document.getElementById('theme-btn').textContent = darkMode ? '☀️' : '🌙';
+  showToast(darkMode ? '🌙 Mode sombre activé' : '☀️ Mode clair activé');
+}
+
+/* ============================================================
+   DEMO TOGGLE
+   ============================================================ */
+function toggleDemo() {
+  demoOpen = !demoOpen;
+  const demo = document.getElementById('live-demo');
+  const btn = document.getElementById('demo-btn');
+  demo.classList.toggle('visible', demoOpen);
+  btn.classList.toggle('open', demoOpen);
+  btn.querySelector('span:first-child').textContent = demoOpen ? '✕ Masquer le site démo' : '🚀 Voir le site en action';
+  if (demoOpen) {
+    setTimeout(() => {
+      document.getElementById('live-demo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('open');
+}
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger-btn');
+  if (!menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ============================================================
+   EXPORT PDF
+   ============================================================ */
+function exportPDF() {
+  const d = styleData[currentStyle];
+  const content = `
+AUTODESIGN STUDIO — RAPPORT DE STYLE
+======================================
+Style Sélectionné : ${d.name}
+Sous-titre : ${d.subtitle}
+Date d'export : ${new Date().toLocaleDateString('fr-FR')}
+
+PALETTE DE COULEURS
+-------------------
+${d.colors.map(c => `• ${c.name} (${c.hex}) — ${c.role}`).join('\n')}
+
+TYPOGRAPHIE
+-----------
+• Police d'affichage : ${d.fontName}
+• Corps de texte : ${d.bodyFont}
+
+RÉSUMÉ DU STYLE
+---------------
+${currentStyle === 1 ? `Style Luxe : Noir & Or
+Cible : Clientèle haut de gamme, concessionnaires premium
+Marques adaptées : Mercedes, BMW, Porsche, Ferrari, Bentley
+Points forts : Élégance intemporelle, haute valeur perçue, expérience émotionnelle` :
+  currentStyle === 2 ? `Style Moderne : Blanc & Bleu
+Cible : Large public, entreprises, flottes B2B
+Marques adaptées : Volkswagen, Toyota, Ford, Peugeot, Renault
+Points forts : Confiance immédiate, clarté, excellent taux de conversion` :
+  `Style Sport : Gris & Rouge
+Cible : Passionnés, jeune clientèle, sportifs
+Marques adaptées : Audi RS, AMG, M Sport, Alfa Romeo, Subaru
+Points forts : Fort impact visuel, mémorabilité, engagement social media`}
+
+Généré par AutoDesign Studio
+`;
+
+  const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `autodesign-style-${currentStyle}-${d.displayName.toLowerCase()}.txt`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('📄 Export téléchargé avec succès');
+}
+
+/* ============================================================
+   SCREENSHOT
+   ============================================================ */
+function takeScreenshot() {
+  showToast('📸 Utilisez Ctrl+Shift+S / Cmd+Shift+4 pour une capture');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  updateContent(1);
+  // Fade-up animations on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.showcase-card, .color-card, .vehicle-card, .service-card, .testimonial-card, .comparison-card').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    obs.observe(el);
+  });
+});
+
+// Navbar scroll shadow
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 20 ? '0 4px 32px rgba(0,0,0,0.3)' : 'none';
+});
+</script>
+</body>
+</html>
